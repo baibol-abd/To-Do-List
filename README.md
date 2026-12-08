@@ -3,7 +3,7 @@
 Современное одностраничное веб-приложение для управления задачами. Проект написан на чистом HTML, CSS и JavaScript без сборщиков и зависимостей. Поддерживает работу в локальном режиме (через `localStorage`) и в режиме интеграции с API.
 
 🔗 **Макет в Figma:** [TodoList (Figma)](https://www.figma.com/design/Rs61wwld3DqOYfryqhTKOd/TodoList?t=mJkbqAKfFAPzwMnJ-1)
-🔗 **Материалы на Google Диске:** *пока нет*
+🔗 **Материалы на Google Диске:** [PRES](https://docs.google.com/presentation/d/1d6WTLkmf76ykq4h5HwB8XU5Cp2Mv77RbFjWqjg9V4S4/edit?usp=sharing)
 
 ---
 
