@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taskly - To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <!-- ШАПКА -->
+        <header>
+            <div class="logo">
+                <div class="logo-icon">✓</div>
+                Taskly
+            </div>
+            <div class="header-controls">
+                <button class="icon-btn" id="theme-toggle" title="Сменить тему">🌙</button>
+                <button class="icon-btn" id="settings-btn" title="Настройки">⚙️</button>
+                <button class="btn">Войти</button>
+            </div>
+        </header>
+
+        <!-- ГЛАВНЫЙ ЭКРАН -->
+        <section class="hero">
+            <div class="badge">Меньше хаоса. Больше фокуса.</div>
+            <h1>Организуй<br>свой день</h1>
+            <p>Освободи голову для важного. Остальное доверь Taskly.</p>
+            
+            <div class="add-task-container">
+                <div class="add-task-row">
+                    <input type="text" id="new-task-input" placeholder="Добавить задачу...">
+                    <button class="btn" id="add-task-btn" style="padding: 10px 16px; border-radius: 8px;">+</button>
+                </div>
+                <div class="chips">
+                    <button class="chip" onclick="document.getElementById('new-task-input').value += ' #Работа'">Работа</button>
+                    <button class="chip" onclick="document.getElementById('new-task-input').value += ' #Личное'">Личное</button>
+                    <button class="chip" onclick="document.getElementById('new-task-input').value += ' #Учёба'">Учёба</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- СПИСОК ЗАДАЧ -->
+        <section>
+            <div class="badge" style="background: transparent; padding: 0; margin-bottom: 4px; color: var(--primary); font-size: 12px;">ТВОИ ЗАДАЧИ</div>
+            <h2 class="section-title">План на сегодня</h2>
+            
+            <div class="toolbar">
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Найти задачу">
+                </div>
+                <select id="sort-select">
+                    <option value="date">По дате</option>
+                    <option value="priority">По приоритету</option>
+                </select>
+            </div>
+
+            <div class="tabs">
+                <button class="tab active" data-filter="all">Все <span id="count-all">0</span></button>
+                <button class="tab" data-filter="active">Активные <span id="count-active">0</span></button>
+                <button class="tab" data-filter="completed">Выполненные <span id="count-completed">0</span></button>
+            </div>
+
+            <div class="task-list" id="task-list">
+                <!-- Задачи рендерятся через JS -->
+            </div>
+            
+            <div class="empty-state" id="empty-state">
+                <h3>Здесь начинается твой план</h3>
+                <p>Добавь первую задачу или измени фильтры поиска.</p>
+            </div>
+        </section>
+
+        <!-- СТАТИСТИКА -->
+        <section style="margin-top: 60px;">
+            <div class="badge" style="background: transparent; padding: 0; margin-bottom: 4px; color: var(--primary); font-size: 12px;">ТВОЙ ПРОГРЕСС</div>
+            <h2 class="section-title">Каждый шаг считается</h2>
+
+            <div class="stats-grid">
+                <div class="stat-card progress-card">
+                    <div class="progress-ring">
+                        <svg width="80" height="80">
+                            <circle class="bg" cx="40" cy="40" r="34"></circle>
+                            <circle class="fg" id="progress-circle" cx="40" cy="40" r="34"></circle>
+                        </svg>
+                        <div class="progress-text" id="progress-text">0%</div>
+                    </div>
+                    <div>
+                        <div style="font-weight: 600; font-size: 16px;">Выполнено</div>
+                        <div style="font-size: 14px; color: var(--text-muted);" id="progress-fraction">0 из 0 задач</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-total">0</div>
+                    <div class="stat-label">Всего</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-completed">0</div>
+                    <div class="stat-label">Выполнено</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-remaining">0</div>
+                    <div class="stat-label">Осталось</div>
+                </div>
+            </div>
+
+            <div class="cta-banner">
+                <div>
+                    <h2>Большие планы начинаются<br>с маленькой задачи.</h2>
+                    <p>Добавь то, что важно именно сегодня.</p>
+                </div>
+                <button class="btn" onclick="document.getElementById('new-task-input').focus()">Добавить задачу →</button>
+            </div>
+        </section>
+
+        <!-- ФУТЕР -->
+        <footer>
+            <div class="logo" style="font-size: 16px;">
+                <div class="logo-icon" style="width: 24px; height: 24px; font-size: 12px;">✓</div>
+                Taskly
+            </div>
+            <div>© 2026 Taskly. Всё по плану.</div>
+            <div class="socials">
+                <span>🐙</span> <span>✈️</span> <span>✉️</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- МОДАЛКА: НАСТРОЙКИ -->
+    <div class="modal-overlay" id="settings-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Настройки</h2>
+                <button class="close-btn" onclick="closeModal('settings-modal')">×</button>
+            </div>
+            <p style="color: var(--text-muted); margin-bottom: 20px;">Подключи сервис и настрой своё пространство.</p>
+            
+            <div class="api-status" id="api-status">
+                🔑 Ключ не задан (Локальный режим)
+            </div>
+
+            <div class="form-group">
+                <label>API-ключ</label>
+                <div class="password-wrapper">
+                    <input type="password" id="api-key-input" placeholder="Вставь API-ключ (любой)">
+                    <button class="toggle-password" id="toggle-api-visibility">Показать</button>
+                </div>
+                <div style="font-size: 12px; color: var(--text-muted); margin-top: 6px;">Ключ будет использоваться для запросов к API.</div>
+            </div>
+
+            <div style="background: rgba(108, 92, 231, 0.05); padding: 16px; border-radius: var(--radius-sm); margin-bottom: 20px;">
+                <div style="font-weight: 600; margin-bottom: 4px; color: var(--primary);">ℹ️ Тестовый режим</div>
+                <div style="font-size: 14px; color: var(--text-muted);">Введи любой текст (например, <code>test-key-123</code>), чтобы включить реальные сетевые запросы к тестовому API.</div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal('settings-modal')">Отмена</button>
+                <button class="btn" id="save-api-btn">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛКА: РЕДАКТИРОВАНИЕ -->
+    <div class="modal-overlay" id="edit-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Редактировать задачу</h2>
+                <button class="close-btn" onclick="closeModal('edit-modal')">×</button>
+            </div>
+            <p style="color: var(--text-muted); margin-bottom: 20px;">Уточни детали — и возвращайся к важному.</p>
+
+            <input type="hidden" id="edit-id">
+            <div class="form-group">
+                <label>Название</label>
+                <input type="text" id="edit-title">
+            </div>
+            <div class="form-group">
+                <label>Описание</label>
+                <textarea id="edit-desc"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Категория</label>
+                <div class="radio-group">
+                    <input type="radio" name="edit-cat" id="cat-work" value="Работа">
+                    <label for="cat-work">Работа</label>
+                    <input type="radio" name="edit-cat" id="cat-personal" value="Личное">
+                    <label for="cat-personal">Личное</label>
+                    <input type="radio" name="edit-cat" id="cat-study" value="Учёба">
+                    <label for="cat-study">Учёба</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Дата</label>
+                <input type="date" id="edit-date">
+            </div>
+            <div class="form-group">
+                <label>Приоритет</label>
+                <div class="radio-group">
+                    <input type="radio" name="edit-priority" id="prio-high" value="high">
+                    <label for="prio-high" style="color: var(--danger);">Высокий</label>
+                    <input type="radio" name="edit-priority" id="prio-medium" value="medium">
+                    <label for="prio-medium">Средний</label>
+                    <input type="radio" name="edit-priority" id="prio-low" value="low">
+                    <label for="prio-low">Низкий</label>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal('edit-modal')">Отмена</button>
+                <button class="btn" id="save-edit-btn">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Уведомления (Тост) -->
+    <div id="toast" style="position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #333; color: white; padding: 12px 24px; border-radius: 8px; opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 1000;"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
