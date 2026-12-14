@@ -4,7 +4,7 @@
 
 🔗 **Макет в Figma:** [TodoList (Figma)](https://www.figma.com/design/Rs61wwld3DqOYfryqhTKOd/TodoList?t=mJkbqAKfFAPzwMnJ-1)
 🔗 **Материалы на Google Диске:** [PRES](https://docs.google.com/presentation/d/1d6WTLkmf76ykq4h5HwB8XU5Cp2Mv77RbFjWqjg9V4S4/edit?usp=sharing)
-
+🌐 Ссылка на сам сайт:  [PRES](https://baibol-abd.github.io/To-Do-List/)
 ---
 
 ## 📋 Описание
