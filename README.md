@@ -2,8 +2,7 @@
 
 Современное одностраничное веб-приложение для управления задачами. Проект написан на чистом HTML, CSS и JavaScript без сборщиков и зависимостей. Поддерживает работу в локальном режиме (через `localStorage`) и в режиме интеграции с API.
 
-🔗 **Макет в Figma:**<img width="745" height="281" alt="image" src="https://github.com/user-attachments/assets/cea539c5-858c-4561-832e-93512a36718a" />
-
+🔗 **Макет в Figma:**figma.com/design/Rs61wwld3DqOYfryqhTKOd/TodoList?node-id=0-1&p=f&t=ty99BPnp4qlCa9kT-0
 🔗 **Материалы на Google Диске:** [PRES](https://docs.google.com/presentation/d/1kezyln3K2q1dYmzvYP1576vxjB80rj5DRiHfgP02txU/edit?slide=id.p2#slide=id.p2)
 🌐 Ссылка на сам сайт:  [PRES](https://baibol-abd.github.io/To-Do-List/)
 ---
